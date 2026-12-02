@@ -1,6 +1,52 @@
 # moss
 Solving engineering problems with evolutionary biology principles.
 
+# Graphical User Interface
+moss ships a Qt (PySide6) GUI. Activate your virtual environment and run:
+
+```bash
+# activate the environment (parent directory), e.g.:
+source /run/media/jhello/8/python-envs/torch/bin/activate
+
+# install the GUI toolkit once:
+python -m pip install PySide6
+
+# start the GUI:
+python -m sources.main        # or: python -m sources.gui
+```
+
+Suggestion for pip users in China, use a domestic mirror for speed:
+
+```bash
+python -m pip install PySide6 -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+The main window layout:
+
+- **Center**: 3D model display area (`Viewport3D`). Left-drag orbits,
+  middle/right-drag (or Shift+drag) pans, mouse wheel zooms, click picks a
+  vertex. Toolbar buttons `Fit All` / `Reset View` frame the model; `F`
+  fits all; `Ctrl+0` resets the view. `View` menu toggles grid / axes /
+  labels and dock visibility.
+- **Top**: menu bar (`File` / `View` / `Solve` / `Help`) and a common
+  tool bar (new / open / save / fit-all / reset-view / grid / solve /
+  clear-console).
+- **Left**: model structure tree (`ModelTree`) — case, solids, local
+  coordinate systems, vertices, constraints, fixed vertices.
+- **Right**: object properties view (`PropertyView`) for the selected
+  object.
+- **Bottom**: console (`ConsoleView`) — captures `stdout`/`stderr`
+  (including solver output from background threads) and evaluates Python
+  commands; `case`, `window`, `viewport` are available in its namespace.
+- **Solve**: `Solve` → `Run Solve` (Ctrl+R) runs `DarwinSolver` on the
+  current case in a background thread and refreshes the views.
+
+Code lives in `sources/gui/` (`App`, `MainWindow`, `Viewport3D`,
+`OrbitCamera`, `ModelTree`, `PropertyView`, `ConsoleView`, `ModelAdapter`,
+`SolveWorker`). The GUI is a thin shell; modelling/solving stays in
+`sources.data`, `sources.geometry`, `sources.solver`. Non-GUI `main`
+behaviour remains available with `python -m sources.main --cli`.
+
 # Unit Tests
 To run the unit tests for the `moss` package, you can use the following command in your terminal:
 
